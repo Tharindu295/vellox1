@@ -39,10 +39,7 @@ interface Props {
 
 export default function UIOverlay({ visible }: Props) {
   return (
-    <div className="fixed inset-0 pointer-events-none select-none" style={{ zIndex: 10 }}>
-
-      {/* ── Next-level Navbar ──────────────────────────────────────── */}
-      <Navbar visible={visible} />
+    <div className="relative w-full h-screen pointer-events-none select-none">
 
       {/* ── Hero copy ───────────────────────────────────────────────── */}
       <div
@@ -79,7 +76,7 @@ export default function UIOverlay({ visible }: Props) {
           style={{
             fontFamily: 'var(--font-body)',
             fontSize: 'clamp(1.1rem, 2.5vw, 1.6rem)',
-            color: 'rgba(255,255,255,0.55)',
+            color: '#334155',
             fontWeight: 300,
             letterSpacing: '0.05em',
             marginBottom: 40,
@@ -192,7 +189,7 @@ export default function UIOverlay({ visible }: Props) {
               style={{
                 fontSize: '0.7rem',
                 fontWeight: 700,
-                color: '#fff',
+                color: '#0f172a',
                 letterSpacing: '0.08em',
                 marginBottom: 6,
               }}
@@ -202,7 +199,7 @@ export default function UIOverlay({ visible }: Props) {
 
             <div
               className="font-body"
-              style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', lineHeight: 1.5, fontWeight: 300 }}
+              style={{ fontSize: '0.8rem', color: 'rgba(15,23,42,0.82)', lineHeight: 1.5, fontWeight: 300 }}
             >
               {svc.desc}
             </div>
@@ -225,7 +222,7 @@ export default function UIOverlay({ visible }: Props) {
         className="absolute bottom-0 left-0 right-0 pointer-events-none"
         style={{
           height: '45%',
-          background: 'linear-gradient(0deg, rgba(0,5,15,0.9) 0%, transparent 100%)',
+          background: 'linear-gradient(0deg, rgba(255,255,255,0.92) 0%, transparent 100%)',
         }}
       />
 
@@ -234,7 +231,7 @@ export default function UIOverlay({ visible }: Props) {
         className="absolute top-0 left-0 right-0 pointer-events-none"
         style={{
           height: '30%',
-          background: 'linear-gradient(180deg, rgba(0,5,15,0.7) 0%, transparent 100%)',
+          background: 'linear-gradient(180deg, rgba(255,255,255,0.65) 0%, transparent 100%)',
         }}
       />
     </div>

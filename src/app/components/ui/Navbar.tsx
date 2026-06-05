@@ -101,7 +101,7 @@ function WaterDropLogo() {
         <div
           style={{
             fontSize: '0.42rem',
-            color: 'rgba(255,255,255,0.35)',
+            color: 'rgba(15,23,42,0.45)',
             letterSpacing: '0.35em',
             fontFamily: 'var(--font-display)',
             textTransform: 'uppercase',
@@ -151,7 +151,7 @@ function NavLink({
           fontWeight: 600,
           letterSpacing: '0.18em',
           textTransform: 'uppercase',
-          color: isHovered ? '#fff' : 'rgba(255,255,255,0.45)',
+          color: isHovered ? '#0f172a' : 'rgba(15,23,42,0.55)',
           transition: 'color 0.2s',
         }}
       >
@@ -163,8 +163,8 @@ function NavLink({
               position: 'absolute',
               inset: 0,
               borderRadius: 6,
-              background: 'rgba(0,229,255,0.08)',
-              border: '1px solid rgba(0,229,255,0.18)',
+              background: 'rgba(0, 180, 204, 0.06)',
+              border: '1px solid rgba(0, 180, 204, 0.15)',
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -206,14 +206,14 @@ function ServicesDropdown({ onClose }: { onClose: () => void }) {
         transform: 'translateX(-50%)',
         marginTop: 8,
         width: 720,
-        background: 'rgba(2,8,20,0.94)',
+        background: 'rgba(255,255,255,0.92)',
         backdropFilter: 'blur(32px)',
         WebkitBackdropFilter: 'blur(32px)',
-        border: '1px solid rgba(0,229,255,0.12)',
+        border: '1px solid rgba(0, 180, 204, 0.15)',
         borderRadius: 14,
         padding: '28px',
         zIndex: 200,
-        boxShadow: '0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,229,255,0.06)',
+        boxShadow: '0 40px 80px rgba(15,23,42,0.08), 0 0 0 1px rgba(15,23,42,0.03)',
         display: 'grid',
         gridTemplateColumns: 'repeat(4,1fr)',
         gap: 12,
@@ -237,16 +237,16 @@ function ServicesDropdown({ onClose }: { onClose: () => void }) {
           style={{
             padding: '18px 16px',
             borderRadius: 10,
-            border: '1px solid rgba(255,255,255,0.05)',
-            background: 'rgba(255,255,255,0.02)',
+            border: '1px solid rgba(15,23,42,0.05)',
+            background: 'rgba(15,23,42,0.01)',
             textDecoration: 'none',
             display: 'block',
             transition: 'background 0.2s, border-color 0.2s, transform 0.2s',
             cursor: 'none',
           }}
           whileHover={{
-            background: 'rgba(255,255,255,0.04)',
-            borderColor: `${svc.color}33`,
+            background: 'rgba(0, 180, 204, 0.05)',
+            borderColor: `${svc.color}44`,
             y: -3,
           }}
         >
@@ -254,7 +254,7 @@ function ServicesDropdown({ onClose }: { onClose: () => void }) {
           <div style={{
             fontSize: '1.4rem',
             color: svc.color,
-            textShadow: `0 0 16px ${svc.color}`,
+            textShadow: `0 0 16px ${svc.color}66`,
             marginBottom: 10,
             lineHeight: 1,
           }}>
@@ -265,7 +265,7 @@ function ServicesDropdown({ onClose }: { onClose: () => void }) {
             fontFamily: 'var(--font-display)',
             fontSize: '0.68rem',
             fontWeight: 700,
-            color: '#fff',
+            color: '#0f172a',
             letterSpacing: '0.06em',
             marginBottom: 6,
           }}>
@@ -275,7 +275,7 @@ function ServicesDropdown({ onClose }: { onClose: () => void }) {
           <div style={{
             fontFamily: 'var(--font-body)',
             fontSize: '0.75rem',
-            color: 'rgba(255,255,255,0.38)',
+            color: 'rgba(15,23,42,0.55)',
             lineHeight: 1.5,
             marginBottom: 12,
             fontWeight: 300,
@@ -290,7 +290,7 @@ function ServicesDropdown({ onClose }: { onClose: () => void }) {
                 fontFamily: 'var(--font-display)',
                 fontSize: '0.5rem',
                 color: svc.color,
-                opacity: 0.6,
+                opacity: 0.75,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
               }}>
@@ -311,7 +311,7 @@ function ServicesDropdown({ onClose }: { onClose: () => void }) {
       {/* Footer row */}
       <div style={{
         gridColumn: '1 / -1',
-        borderTop: '1px solid rgba(255,255,255,0.06)',
+        borderTop: '1px solid rgba(15,23,42,0.06)',
         paddingTop: 16,
         display: 'flex',
         justifyContent: 'space-between',
@@ -320,7 +320,7 @@ function ServicesDropdown({ onClose }: { onClose: () => void }) {
         <span style={{
           fontFamily: 'var(--font-display)',
           fontSize: '0.55rem',
-          color: 'rgba(255,255,255,0.25)',
+          color: 'rgba(15,23,42,0.45)',
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
         }}>
@@ -329,7 +329,7 @@ function ServicesDropdown({ onClose }: { onClose: () => void }) {
         <a href="#contact" style={{
           fontFamily: 'var(--font-display)',
           fontSize: '0.55rem',
-          color: '#00e5ff',
+          color: '#0066ff',
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
           textDecoration: 'none',
@@ -519,8 +519,8 @@ export default function Navbar({ visible }: NavbarProps) {
       {/* ── Nav background (glass morphism on scroll) ── */}
       <motion.div
         animate={{
-          backgroundColor: scrolled ? 'rgba(1,5,18,0.88)' : 'rgba(0,0,0,0)',
-          borderBottomColor: scrolled ? 'rgba(0,229,255,0.08)' : 'rgba(0,0,0,0)',
+          backgroundColor: scrolled ? 'rgba(255,255,255,0.82)' : 'rgba(255,255,255,0)',
+          borderBottomColor: scrolled ? 'rgba(15,23,42,0.05)' : 'rgba(0,0,0,0)',
           backdropFilter: scrolled ? 'blur(24px)' : 'blur(0px)',
         }}
         transition={{ duration: 0.4 }}
@@ -584,12 +584,11 @@ export default function Navbar({ visible }: NavbarProps) {
             style={{
               display: 'none', // TODO: show with media query
               background: 'none',
-              border: '1px solid rgba(255,255,255,0.1)',
+              border: '1px solid rgba(15,23,42,0.1)',
               borderRadius: 6,
               padding: '8px 10px',
               cursor: 'none',
               flexDirection: 'column',
-              gap: 5,
               alignItems: 'center',
               justifyContent: 'center',
             }}
@@ -605,7 +604,7 @@ export default function Navbar({ visible }: NavbarProps) {
                 style={{
                   display: 'block',
                   width: 20, height: 1.5,
-                  background: 'rgba(255,255,255,0.6)',
+                  background: 'rgba(15,23,42,0.7)',
                   borderRadius: 2,
                   transformOrigin: 'center',
                 }}
@@ -622,7 +621,7 @@ export default function Navbar({ visible }: NavbarProps) {
         transition={{ delay: 0.6, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         style={{
           height: 1,
-          background: 'linear-gradient(90deg, transparent 0%, rgba(0,229,255,0.25) 30%, rgba(0,102,255,0.2) 70%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, rgba(0, 180, 204, 0.15) 30%, rgba(0, 85, 255, 0.1) 70%, transparent 100%)',
           transformOrigin: 'left',
           opacity: scrolled ? 0 : 1,
           transition: 'opacity 0.4s',

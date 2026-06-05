@@ -136,9 +136,9 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
       display: 'inline-flex', alignItems: 'center', gap: 10,
       fontFamily: 'var(--font-display)',
       fontSize: '0.55rem', letterSpacing: '0.3em', textTransform: 'uppercase',
-      color: '#00e5ff', marginBottom: 24,
+      color: '#0066ff', marginBottom: 24,
     }}>
-      <span style={{ width: 24, height: 1, background: '#00e5ff', display: 'inline-block' }} />
+      <span style={{ width: 24, height: 1, background: '#0066ff', display: 'inline-block' }} />
       {children}
     </div>
   )
@@ -150,7 +150,7 @@ function SectionHeading({ children, sub }: { children: React.ReactNode; sub?: st
       <h2 style={{
         fontFamily: 'var(--font-display)',
         fontSize: 'clamp(2.2rem, 5vw, 4rem)',
-        fontWeight: 900, lineHeight: 1.05, color: '#fff',
+        fontWeight: 900, lineHeight: 1.05, color: '#0f172a',
         letterSpacing: '-0.01em', margin: 0,
       }}>
         {children}
@@ -159,7 +159,7 @@ function SectionHeading({ children, sub }: { children: React.ReactNode; sub?: st
         <p style={{
           fontFamily: 'var(--font-body)',
           fontSize: 'clamp(1rem, 2vw, 1.2rem)',
-          color: 'rgba(255,255,255,0.45)',
+          color: '#475569',
           fontWeight: 300, marginTop: 16, marginBottom: 60,
         }}>
           {sub}
@@ -211,7 +211,7 @@ function ServicesSection() {
       id="services"
       ref={ref}
       style={{
-        background: 'linear-gradient(180deg, #00050f 0%, #010c1e 100%)',
+        background: 'linear-gradient(180deg, #ffffff 0%, #fafafa 100%)',
         padding: 'clamp(80px, 10vw, 140px) clamp(24px, 7vw, 96px)',
         position: 'relative',
         overflow: 'hidden',
@@ -258,8 +258,8 @@ function ServicesSection() {
             animate={inView ? 'visible' : 'hidden'}
             transition={{ duration: 0.6, delay: 0.1 + i * 0.1 }}
             style={{
-              background: 'rgba(255,255,255,0.02)',
-              border: '1px solid rgba(255,255,255,0.06)',
+              background: 'rgba(15,23,42,0.02)',
+              border: '1px solid rgba(15,23,42,0.06)',
               borderRadius: 16,
               padding: '36px 32px',
               position: 'relative',
@@ -268,10 +268,10 @@ function ServicesSection() {
               cursor: 'default',
             }}
             whileHover={{
-              borderColor: `${svc.color}33`,
-              background: 'rgba(255,255,255,0.035)',
+              borderColor: `${svc.color}44`,
+              background: 'rgba(0, 180, 204, 0.02)',
               y: -6,
-              boxShadow: `0 30px 60px rgba(0,0,0,0.4), 0 0 40px ${svc.color}12`,
+              boxShadow: `0 30px 60px rgba(15,23,42,0.06), 0 0 30px ${svc.color}0a`,
             }}
           >
             {/* Number watermark */}
@@ -279,7 +279,7 @@ function ServicesSection() {
               position: 'absolute', top: 24, right: 28,
               fontFamily: 'var(--font-display)',
               fontSize: '5rem', fontWeight: 900,
-              color: svc.color, opacity: 0.05, lineHeight: 1,
+              color: svc.color, opacity: 0.08, lineHeight: 1,
               userSelect: 'none',
             }}>
               {svc.num}
@@ -288,7 +288,7 @@ function ServicesSection() {
             {/* Icon */}
             <div style={{
               fontSize: '2rem', color: svc.color,
-              textShadow: `0 0 20px ${svc.color}`,
+              textShadow: `0 0 20px ${svc.color}66`,
               marginBottom: 20, lineHeight: 1,
             }}>
               {svc.icon}
@@ -298,7 +298,7 @@ function ServicesSection() {
             <div style={{
               fontFamily: 'var(--font-display)',
               fontSize: '1.1rem', fontWeight: 700,
-              color: '#fff', letterSpacing: '0.04em',
+              color: '#0f172a', letterSpacing: '0.04em',
               marginBottom: 6,
             }}>
               {svc.title}
@@ -307,7 +307,7 @@ function ServicesSection() {
             {/* Tagline */}
             <div style={{
               fontFamily: 'var(--font-body)',
-              fontSize: '0.8rem', color: svc.color, opacity: 0.7,
+              fontSize: '0.8rem', color: svc.color, opacity: 0.85,
               marginBottom: 18, fontStyle: 'italic', fontWeight: 300,
             }}>
               {svc.tagline}
@@ -317,7 +317,7 @@ function ServicesSection() {
             <p style={{
               fontFamily: 'var(--font-body)',
               fontSize: '0.9rem',
-              color: 'rgba(255,255,255,0.45)',
+              color: '#475569',
               lineHeight: 1.7, fontWeight: 300,
               marginBottom: 24,
             }}>
@@ -330,7 +330,7 @@ function ServicesSection() {
                 <li key={f} style={{
                   display: 'flex', alignItems: 'center', gap: 10,
                   fontFamily: 'var(--font-body)',
-                  fontSize: '0.82rem', color: 'rgba(255,255,255,0.6)',
+                  fontSize: '0.82rem', color: '#334155',
                 }}>
                   <span style={{ color: svc.color, fontSize: '0.6rem', flexShrink: 0 }}>◆</span>
                   {f}
@@ -356,10 +356,10 @@ function ServicesSection() {
                 fontSize: '0.58rem', fontWeight: 700,
                 letterSpacing: '0.2em', textTransform: 'uppercase',
                 color: svc.color, textDecoration: 'none',
-                opacity: 0.7, transition: 'opacity 0.2s',
+                opacity: 0.8, transition: 'opacity 0.2s',
               }}
               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.opacity = '1')}
-              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.opacity = '0.7')}
+              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.opacity = '0.8')}
             >
               Start this project →
             </a>
@@ -380,7 +380,7 @@ function AboutSection() {
       id="about"
       ref={ref}
       style={{
-        background: 'linear-gradient(180deg, #010c1e 0%, #020e20 100%)',
+        background: 'linear-gradient(180deg, #fafafa 0%, #f3f4f6 100%)',
         padding: 'clamp(80px, 10vw, 140px) clamp(24px, 7vw, 96px)',
         position: 'relative',
         overflow: 'hidden',
@@ -390,7 +390,7 @@ function AboutSection() {
       <div style={{
         position: 'absolute', right: '-5%', top: '10%',
         width: 600, height: 600,
-        background: 'radial-gradient(circle, rgba(0,102,255,0.07) 0%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(0,102,255,0.03) 0%, transparent 70%)',
         borderRadius: '50%', pointerEvents: 'none',
       }} />
 
@@ -408,7 +408,7 @@ function AboutSection() {
           <SectionLabel>Our Story</SectionLabel>
           <SectionHeading>
             Built by obsessives,<br />
-            <span style={{ background: 'linear-gradient(135deg, #00e5ff, #0066ff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+            <span style={{ background: 'linear-gradient(135deg, #0055ff, #0099ff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
               for the ambitious.
             </span>
           </SectionHeading>
@@ -416,7 +416,7 @@ function AboutSection() {
           <p style={{
             fontFamily: 'var(--font-body)',
             fontSize: 'clamp(1rem, 1.5vw, 1.15rem)',
-            color: 'rgba(255,255,255,0.5)',
+            color: '#334155',
             lineHeight: 1.85, fontWeight: 300,
             marginBottom: 24,
           }}>
@@ -426,7 +426,7 @@ function AboutSection() {
           <p style={{
             fontFamily: 'var(--font-body)',
             fontSize: 'clamp(1rem, 1.5vw, 1.15rem)',
-            color: 'rgba(255,255,255,0.5)',
+            color: '#334155',
             lineHeight: 1.85, fontWeight: 300,
             marginBottom: 48,
           }}>
@@ -441,20 +441,22 @@ function AboutSection() {
               fontFamily: 'var(--font-display)',
               fontSize: '0.65rem', fontWeight: 700,
               letterSpacing: '0.2em', textTransform: 'uppercase',
-              color: '#fff', textDecoration: 'none',
+              color: '#0055ff', textDecoration: 'none',
               padding: '14px 36px',
-              border: '1px solid rgba(0,229,255,0.25)',
+              border: '1px solid rgba(0, 85, 255, 0.4)',
               borderRadius: 4,
-              transition: 'border-color 0.2s, box-shadow 0.2s',
+              transition: 'border-color 0.2s, box-shadow 0.2s, color 0.2s, background-color 0.2s',
             }}
             onMouseEnter={e => {
               const el = e.currentTarget as HTMLElement
-              el.style.borderColor = '#00e5ff'
-              el.style.boxShadow = '0 0 30px rgba(0,229,255,0.15)'
+              el.style.borderColor = '#0055ff'
+              el.style.backgroundColor = 'rgba(0, 85, 255, 0.05)'
+              el.style.boxShadow = '0 0 30px rgba(0,85,255,0.1)'
             }}
             onMouseLeave={e => {
               const el = e.currentTarget as HTMLElement
-              el.style.borderColor = 'rgba(0,229,255,0.25)'
+              el.style.borderColor = 'rgba(0, 85, 255, 0.4)'
+              el.style.backgroundColor = 'transparent'
               el.style.boxShadow = 'none'
             }}
           >
@@ -477,19 +479,19 @@ function AboutSection() {
               <div
                 key={stat.label}
                 style={{
-                  background: 'rgba(255,255,255,0.025)',
-                  border: '1px solid rgba(255,255,255,0.07)',
+                  background: 'rgba(15,23,42,0.02)',
+                  border: '1px solid rgba(15,23,42,0.06)',
                   borderRadius: 12, padding: '28px 24px',
                   transition: 'border-color 0.3s',
                 }}
-                onMouseEnter={e => ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(0,229,255,0.2)')}
-                onMouseLeave={e => ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)')}
+                onMouseEnter={e => ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(0,102,255,0.25)')}
+                onMouseLeave={e => ((e.currentTarget as HTMLElement).style.borderColor = 'rgba(15,23,42,0.06)')}
               >
                 <div style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: 'clamp(2rem, 4vw, 2.8rem)',
                   fontWeight: 900, lineHeight: 1,
-                  background: 'linear-gradient(135deg, #00e5ff, #0066ff)',
+                  background: 'linear-gradient(135deg, #0055ff, #0099ff)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -499,7 +501,7 @@ function AboutSection() {
                 </div>
                 <div style={{
                   fontFamily: 'var(--font-body)',
-                  fontSize: '0.85rem', color: 'rgba(255,255,255,0.4)', fontWeight: 300,
+                  fontSize: '0.85rem', color: '#475569', fontWeight: 300,
                 }}>
                   {stat.label}
                 </div>
@@ -512,7 +514,7 @@ function AboutSection() {
             <div style={{
               fontFamily: 'var(--font-display)',
               fontSize: '0.55rem', letterSpacing: '0.3em', textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.25)', marginBottom: 20,
+              color: '#64748b', marginBottom: 20,
             }}>
               Technology Stack
             </div>
@@ -524,24 +526,26 @@ function AboutSection() {
                   style={{
                     display: 'flex', alignItems: 'center', gap: 8,
                     padding: '8px 16px',
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.07)',
+                    background: 'rgba(15,23,42,0.02)',
+                    border: '1px solid rgba(15,23,42,0.06)',
                     borderRadius: 6,
                     fontFamily: 'var(--font-display)',
                     fontSize: '0.6rem', letterSpacing: '0.1em',
-                    color: 'rgba(255,255,255,0.5)',
-                    transition: 'border-color 0.2s, color 0.2s',
+                    color: '#475569',
+                    transition: 'border-color 0.2s, color 0.2s, background-color 0.2s',
                     cursor: 'default',
                   }}
                   onMouseEnter={e => {
                     const el = e.currentTarget as HTMLElement
-                    el.style.borderColor = 'rgba(0,229,255,0.25)'
-                    el.style.color = '#00e5ff'
+                    el.style.borderColor = 'rgba(0,102,255,0.3)'
+                    el.style.backgroundColor = 'rgba(0,102,255,0.04)'
+                    el.style.color = '#0055ff'
                   }}
                   onMouseLeave={e => {
                     const el = e.currentTarget as HTMLElement
-                    el.style.borderColor = 'rgba(255,255,255,0.07)'
-                    el.style.color = 'rgba(255,255,255,0.5)'
+                    el.style.borderColor = 'rgba(15,23,42,0.06)'
+                    el.style.backgroundColor = 'rgba(15,23,42,0.02)'
+                    el.style.color = '#475569'
                   }}
                 >
                   <span style={{ fontSize: '0.8rem' }}>{s.symbol}</span>
@@ -566,7 +570,7 @@ function TestimonialsSection() {
       id="testimonials"
       ref={ref}
       style={{
-        background: 'linear-gradient(180deg, #020e20 0%, #00050f 100%)',
+        background: 'linear-gradient(180deg, #f3f4f6 0%, #ffffff 100%)',
         padding: 'clamp(80px, 10vw, 140px) clamp(24px, 7vw, 96px)',
         position: 'relative', overflow: 'hidden',
       }}
@@ -575,7 +579,7 @@ function TestimonialsSection() {
       <div style={{
         position: 'absolute', left: '-8%', bottom: '10%',
         width: 500, height: 500,
-        background: 'radial-gradient(circle, rgba(0,255,163,0.06) 0%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(0,255,163,0.02) 0%, transparent 70%)',
         borderRadius: '50%', pointerEvents: 'none',
       }} />
 
@@ -604,17 +608,17 @@ function TestimonialsSection() {
             animate={inView ? 'visible' : 'hidden'}
             transition={{ duration: 0.6, delay: 0.1 + i * 0.12 }}
             style={{
-              background: 'rgba(255,255,255,0.025)',
-              border: '1px solid rgba(255,255,255,0.07)',
+              background: 'rgba(15,23,42,0.02)',
+              border: '1px solid rgba(15,23,42,0.06)',
               borderRadius: 16, padding: '36px 32px',
               display: 'flex', flexDirection: 'column',
               transition: 'border-color 0.3s, box-shadow 0.3s, transform 0.3s',
               cursor: 'default',
             }}
             whileHover={{
-              borderColor: `${t.color}30`,
+              borderColor: `${t.color}44`,
               y: -6,
-              boxShadow: `0 30px 60px rgba(0,0,0,0.4), 0 0 30px ${t.color}10`,
+              boxShadow: `0 30px 60px rgba(15,23,42,0.06), 0 0 30px ${t.color}0a`,
             }}
           >
             {/* Stars */}
@@ -626,7 +630,7 @@ function TestimonialsSection() {
             <p style={{
               fontFamily: 'var(--font-body)',
               fontSize: 'clamp(0.9rem, 1.3vw, 1rem)',
-              color: 'rgba(255,255,255,0.7)',
+              color: '#334155',
               lineHeight: 1.8, fontWeight: 300,
               flex: 1, marginBottom: 32,
               fontStyle: 'italic',
@@ -645,8 +649,8 @@ function TestimonialsSection() {
               {/* Avatar */}
               <div style={{
                 width: 44, height: 44, borderRadius: '50%',
-                background: `linear-gradient(135deg, ${t.color}33, ${t.color}11)`,
-                border: `1px solid ${t.color}40`,
+                background: `linear-gradient(135deg, ${t.color}22, ${t.color}08)`,
+                border: `1px solid ${t.color}33`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontFamily: 'var(--font-display)',
                 fontSize: '0.65rem', fontWeight: 700, color: t.color,
@@ -658,13 +662,13 @@ function TestimonialsSection() {
                 <div style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: '0.75rem', fontWeight: 700,
-                  color: '#fff', letterSpacing: '0.05em',
+                  color: '#0f172a', letterSpacing: '0.05em',
                 }}>
                   {t.name}
                 </div>
                 <div style={{
                   fontFamily: 'var(--font-body)',
-                  fontSize: '0.75rem', color: 'rgba(255,255,255,0.35)',
+                  fontSize: '0.75rem', color: '#64748b',
                   fontWeight: 300,
                 }}>
                   {t.role} · {t.company}
@@ -684,7 +688,7 @@ function TestimonialsSection() {
       >
         <p style={{
           fontFamily: 'var(--font-body)',
-          fontSize: '1.1rem', color: 'rgba(255,255,255,0.4)',
+          fontSize: '1.1rem', color: '#475569',
           marginBottom: 32, fontWeight: 300,
         }}>
           Ready to become our next success story?
@@ -697,22 +701,22 @@ function TestimonialsSection() {
             fontFamily: 'var(--font-display)',
             fontSize: '0.7rem', fontWeight: 700,
             letterSpacing: '0.2em', textTransform: 'uppercase',
-            color: '#000',
-            background: 'linear-gradient(135deg, #00e5ff, #0066ff)',
+            color: '#fff',
+            background: 'linear-gradient(135deg, #0055ff, #0099ff)',
             padding: '16px 48px', borderRadius: 4,
             textDecoration: 'none',
-            boxShadow: '0 0 40px rgba(0,229,255,0.3)',
+            boxShadow: '0 10px 30px rgba(0,85,255,0.25)',
             transition: 'transform 0.2s, box-shadow 0.2s',
           }}
           onMouseEnter={e => {
             const el = e.currentTarget as HTMLElement
             el.style.transform = 'translateY(-3px)'
-            el.style.boxShadow = '0 12px 50px rgba(0,229,255,0.4)'
+            el.style.boxShadow = '0 15px 40px rgba(0,85,255,0.35)'
           }}
           onMouseLeave={e => {
             const el = e.currentTarget as HTMLElement
             el.style.transform = 'translateY(0)'
-            el.style.boxShadow = '0 0 40px rgba(0,229,255,0.3)'
+            el.style.boxShadow = '0 10px 30px rgba(0,85,255,0.25)'
           }}
         >
           Start Your Project →
@@ -730,7 +734,7 @@ function Footer() {
     <footer
       id="contact"
       style={{
-        background: '#00030a',
+        background: '#ffffff',
         padding: 'clamp(60px, 8vw, 100px) clamp(24px, 7vw, 96px) 0',
         position: 'relative', overflow: 'hidden',
       }}
@@ -738,7 +742,7 @@ function Footer() {
       {/* Top separator */}
       <div style={{
         position: 'absolute', top: 0, left: '5%', right: '5%', height: 1,
-        background: 'linear-gradient(90deg, transparent, rgba(0,229,255,0.3), rgba(0,102,255,0.3), transparent)',
+        background: 'linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.15), rgba(0, 180, 204, 0.15), transparent)',
       }} />
 
       <div style={{
@@ -754,7 +758,7 @@ function Footer() {
             fontFamily: 'var(--font-display)',
             fontSize: '1.3rem', fontWeight: 900,
             letterSpacing: '0.25em',
-            background: 'linear-gradient(135deg, #ffffff, #00e5ff)',
+            background: 'linear-gradient(135deg, #0f172a, #0055ff)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
@@ -765,14 +769,14 @@ function Footer() {
           <div style={{
             fontFamily: 'var(--font-display)',
             fontSize: '0.5rem', letterSpacing: '0.25em',
-            color: 'rgba(255,255,255,0.25)', textTransform: 'uppercase',
+            color: 'rgba(15,23,42,0.45)', textTransform: 'uppercase',
             marginBottom: 24,
           }}>
             Digital Studio
           </div>
           <p style={{
             fontFamily: 'var(--font-body)',
-            fontSize: '0.9rem', color: 'rgba(255,255,255,0.35)',
+            fontSize: '0.9rem', color: '#475569',
             lineHeight: 1.7, fontWeight: 300, maxWidth: 280,
             marginBottom: 32,
           }}>
@@ -787,11 +791,11 @@ function Footer() {
               fontFamily: 'var(--font-display)',
               fontSize: '0.7rem', fontWeight: 600,
               letterSpacing: '0.1em',
-              color: '#00e5ff', textDecoration: 'none',
+              color: '#0055ff', textDecoration: 'none',
               display: 'flex', alignItems: 'center', gap: 8,
               transition: 'opacity 0.2s',
             }}
-            onMouseEnter={e => ((e.currentTarget as HTMLElement).style.opacity = '0.7')}
+            onMouseEnter={e => ((e.currentTarget as HTMLElement).style.opacity = '0.75')}
             onMouseLeave={e => ((e.currentTarget as HTMLElement).style.opacity = '1')}
           >
             ✉ hello@vellox.studio
@@ -805,7 +809,7 @@ function Footer() {
               fontFamily: 'var(--font-display)',
               fontSize: '0.6rem', fontWeight: 700,
               letterSpacing: '0.2em', textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.4)', marginBottom: 24,
+              color: '#0f172a', marginBottom: 24,
             }}>
               {col.heading}
             </div>
@@ -818,12 +822,12 @@ function Footer() {
                     style={{
                       fontFamily: 'var(--font-body)',
                       fontSize: '0.9rem', fontWeight: 300,
-                      color: 'rgba(255,255,255,0.4)',
+                      color: '#475569',
                       textDecoration: 'none',
                       transition: 'color 0.2s',
                     }}
-                    onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = '#fff')}
-                    onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.4)')}
+                    onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = '#0055ff')}
+                    onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = '#475569')}
                   >
                     {link}
                   </a>
@@ -836,7 +840,7 @@ function Footer() {
 
       {/* Bottom bar */}
       <div style={{
-        borderTop: '1px solid rgba(255,255,255,0.05)',
+        borderTop: '1px solid rgba(15,23,42,0.06)',
         padding: '24px 0',
         display: 'flex',
         alignItems: 'center',
@@ -846,18 +850,18 @@ function Footer() {
       }}>
         <div style={{
           fontFamily: 'var(--font-body)',
-          fontSize: '0.8rem', color: 'rgba(255,255,255,0.2)', fontWeight: 300,
+          fontSize: '0.8rem', color: '#64748b', fontWeight: 300,
         }}>
           © {year} Vellox Studio. All rights reserved.
         </div>
 
         <div style={{
           fontFamily: 'var(--font-body)',
-          fontSize: '0.8rem', color: 'rgba(255,255,255,0.2)', fontWeight: 300,
+          fontSize: '0.8rem', color: '#64748b', fontWeight: 300,
           display: 'flex', alignItems: 'center', gap: 6,
         }}>
           Crafted with{' '}
-          <span style={{ color: '#00e5ff' }}>♥</span>
+          <span style={{ color: '#0066ff' }}>♥</span>
           {' '}and Three.js
         </div>
 
@@ -869,12 +873,12 @@ function Footer() {
               data-hover
               style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: '0.75rem', color: 'rgba(255,255,255,0.2)',
+                fontSize: '0.75rem', color: '#64748b',
                 textDecoration: 'none', fontWeight: 300,
                 transition: 'color 0.2s',
               }}
-              onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.5)')}
-              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.2)')}
+              onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = '#0f172a')}
+              onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = '#64748b')}
             >
               {item}
             </a>

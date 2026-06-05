@@ -14,16 +14,16 @@ export default function OpenScreen({ visible, onOpen }: Props) {
         <motion.div
           key="open-screen"
           className="fixed inset-0 flex flex-col items-center justify-center"
-          style={{ background: '#00050f', zIndex: 80 }}
+          style={{ background: '#ffffff', zIndex: 80 }}
           exit={{ opacity: 0, transition: { duration: 0.3 } }}
         >
           {/* Background grid */}
           <div
-            className="absolute inset-0 opacity-10"
+            className="absolute inset-0 opacity-40"
             style={{
               backgroundImage: `
-                linear-gradient(rgba(0,229,255,0.15) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,229,255,0.15) 1px, transparent 1px)
+                linear-gradient(rgba(0, 180, 204, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 180, 204, 0.06) 1px, transparent 1px)
               `,
               backgroundSize: '60px 60px',
             }}
@@ -37,7 +37,7 @@ export default function OpenScreen({ visible, onOpen }: Props) {
                 width: 400, height: 400,
                 left: '50%', top: '50%',
                 transform: 'translate(-50%, -50%)',
-                background: 'radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(0,229,255,0.1) 0%, transparent 70%)',
                 animation: 'pulse-glow 4s ease-in-out infinite',
               }}
             />
@@ -46,7 +46,7 @@ export default function OpenScreen({ visible, onOpen }: Props) {
               style={{
                 width: 200, height: 200,
                 left: '30%', top: '30%',
-                background: 'radial-gradient(circle, rgba(68,0,255,0.08) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(68,0,255,0.06) 0%, transparent 70%)',
                 animation: 'pulse-glow 5s ease-in-out infinite 1s',
               }}
             />
@@ -55,7 +55,7 @@ export default function OpenScreen({ visible, onOpen }: Props) {
               style={{
                 width: 250, height: 250,
                 right: '25%', bottom: '30%',
-                background: 'radial-gradient(circle, rgba(0,255,163,0.06) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(0,255,163,0.08) 0%, transparent 70%)',
                 animation: 'pulse-glow 6s ease-in-out infinite 2s',
               }}
             />
@@ -79,7 +79,7 @@ export default function OpenScreen({ visible, onOpen }: Props) {
             style={{
               fontFamily: 'var(--font-body)',
               fontSize: '0.7rem',
-              color: 'rgba(255,255,255,0.3)',
+              color: 'rgba(15,23,42,0.5)',
               letterSpacing: '0.3em',
               textTransform: 'uppercase',
               marginBottom: 72,
@@ -104,10 +104,10 @@ export default function OpenScreen({ visible, onOpen }: Props) {
           {/* Scroll hint */}
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.35 }}
+            animate={{ opacity: 0.45 }}
             transition={{ duration: 1, delay: 2 }}
             className="absolute bottom-10 font-display"
-            style={{ fontSize: '0.5rem', letterSpacing: '0.3em', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase' }}
+            style={{ fontSize: '0.5rem', letterSpacing: '0.3em', color: 'rgba(15,23,42,0.45)', textTransform: 'uppercase' }}
           >
             Click to enter
           </motion.div>

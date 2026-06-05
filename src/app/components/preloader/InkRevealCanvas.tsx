@@ -89,8 +89,8 @@ const fragmentShader = /* glsl */ `
     float dissipArrival = arrivalNorm * 0.45 + 0.45;
     float inkDissipated = smoothstep(dissipArrival - 0.04, dissipArrival + 0.04, uProgress);
 
-    // Dark initial background color
-    vec3 darkBg = vec3(0.005, 0.010, 0.025);
+    // White initial background color
+    vec3 darkBg = vec3(1.0, 1.0, 1.0);
 
     // Ink color with watercolor variation
     float colorT = fbm(centered * 4.0 + uTime * 0.12);

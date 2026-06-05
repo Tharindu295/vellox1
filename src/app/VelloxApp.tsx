@@ -5,6 +5,9 @@ import dynamic from 'next/dynamic'
 import OpenScreen from './components/preloader/OpenScreen'
 import DropletAnimation from './components/preloader/DropletAnimation'
 import UIOverlay from './components/ui/UIOverlay'
+import Navbar from './components/ui/Navbar'
+import WaterRippleCursor from './components/ui/WaterRippleCursor'
+import ScrollingSections from './components/ScrollingSections'
 
 // Dynamically load heavy components (no SSR)
 const InkRevealCanvas = dynamic(() => import('./components/preloader/InkRevealCanvas'), { ssr: false })
@@ -18,7 +21,7 @@ export default function VelloxApp() {
   const dotRef  = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
 
-  // Custom cursor
+  // Custom cursor follow tick
   useEffect(() => {
     let rafId: number
     let rx = 0, ry = 0, tx = 0, ty = 0
@@ -58,27 +61,42 @@ export default function VelloxApp() {
 
   return (
     <>
-      {/* Custom cursor */}
+      {/* 2D Moving Water Ripple Cursor */}
+      <WaterRippleCursor />
+
+      {/* Standard custom cursor overlay pointers */}
       <div ref={dotRef}  className="cursor-dot"  />
       <div ref={ringRef} className="cursor-ring" />
 
-      {/* ── Hero (always rendered underneath — loads while preloader shows) ── */}
+      {/* ── Fixed 3D Scene Background ── */}
       <div
         className="fixed inset-0"
         style={{
           zIndex: 0,
           opacity: state === 'hero' ? 1 : 0,
-          transition: 'opacity 0.6s ease 0.2s',
+          transition: 'opacity 0.8s ease 0.1s',
           pointerEvents: state === 'hero' ? 'all' : 'none',
         }}
       >
         <HeroScene />
       </div>
 
-      {/* ── UI Overlay (Framer Motion branding) ── */}
-      <div className="fixed inset-0" style={{ zIndex: state === 'hero' ? 10 : -1, pointerEvents: 'none' }}>
-        <UIOverlay visible={state === 'hero'} />
-      </div>
+      {/* ── Fixed Navbar ── */}
+      <Navbar visible={state === 'hero'} />
+
+      {/* ── Scrollable Layout Flow ── */}
+      {state === 'hero' && (
+        <div
+          className="fixed inset-0 overflow-y-auto"
+          style={{ zIndex: 10, scrollBehavior: 'smooth' }}
+        >
+          {/* Hero spacer section to hold title and top-level overlay copy */}
+          <UIOverlay visible={true} />
+
+          {/* Core scrolling sections (Services, About, Testimonials, Footer) */}
+          <ScrollingSections />
+        </div>
+      )}
 
       {/* ── Ink canvas transition ── */}
       {state === 'ink' && (

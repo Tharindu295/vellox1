@@ -39,50 +39,50 @@ export default function SceneLights() {
 
   return (
     <>
-      {/* Ambient — very dim, deep ocean blue */}
-      <ambientLight color="#020d1a" intensity={3} />
+      {/* Bright studio ambient light */}
+      <ambientLight color="#ffffff" intensity={2.2} />
 
-      {/* Directional (moon-like) */}
+      {/* Primary key light (studio spot) */}
       <directionalLight
-        color="#b0d8ff"
-        intensity={0.5}
-        position={[5, 12, 5]}
+        color="#ffffff"
+        intensity={1.5}
+        position={[8, 14, 8]}
         castShadow
         shadow-mapSize={[2048, 2048]}
       />
 
-      {/* Cyan point — main hero light */}
+      {/* Colored point lights to add iridescent reflections on color-changing water */}
       <pointLight
         ref={cyanRef}
         color="#00e5ff"
-        intensity={80}
-        distance={20}
-        decay={2}
+        intensity={95}
+        distance={22}
+        decay={1.8}
       />
 
       {/* Blue point */}
       <pointLight
         ref={blueRef}
         color="#0055ff"
-        intensity={60}
-        distance={18}
-        decay={2}
+        intensity={85}
+        distance={20}
+        decay={1.8}
       />
 
-      {/* Green/teal — underwater glow feel */}
+      {/* Green/teal point */}
       <pointLight
         ref={greenRef}
         color="#00ffa3"
-        intensity={40}
-        distance={14}
-        decay={2}
+        intensity={70}
+        distance={16}
+        decay={1.8}
       />
 
-      {/* Underwater fill lights — static, near ocean surface */}
-      <pointLight color="#00aaff" intensity={15} distance={8} decay={2} position={[0, -1, 0]} />
-      <pointLight color="#005588" intensity={10} distance={6} decay={2} position={[3, -1.5, -2]} />
+      {/* Subtle fill lights */}
+      <pointLight color="#00d8ff" intensity={20} distance={10} decay={2} position={[0, -0.5, 0]} />
+      <pointLight color="#0055ff" intensity={15} distance={8} decay={2} position={[3, -1, -2]} />
 
-      {/* City HDRI gives the water ball beautiful urban reflections */}
+      {/* Preset for reflection reflections */}
       <Environment preset="city" />
     </>
   )
